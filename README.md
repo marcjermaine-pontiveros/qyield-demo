@@ -22,10 +22,6 @@ Because a nearest-prototype classifier has no "none of the above", the demo also
 as *unrecognised* when its nearest prototype is unusually far away, and lets you simulate a
 genuinely new defect type by dropping the true class from the support set.
 
-**Scope.** On our runs, novel-class accuracy is ~81% (QConv4) and ~83% (QResNet-ens) at 3-way
-5-shot; a single episode is one sample, not that average. The novelty flag is a demo heuristic
-tuned on one model and one seed set, not a validated detector. This shows few-shot triage of
-held-out defect types. 
-
-**Running it.** `streamlit run app.py`. The `models/` inference bundle (~300 MB of checkpoints
-and support data) is gitignored and must be present locally: the app will not run without it.
+**Running it.** `pip install -r requirements.txt`, then `streamlit run app.py`. The `models/`
+inference bundle (~277 MB of checkpoints and support data) is committed to this repo, so a
+clone is all you need.

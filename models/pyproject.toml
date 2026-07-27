@@ -1,0 +1,20 @@
+[project]
+name = "qyield"
+version = "1.0.0"
+description = "Portable inference bundle for the QConv4 / QResNet quantum wafer-defect classifiers"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # Pinned to match the exact versions these checkpoints were trained/verified with.
+    # torch/torchvision CPU wheels are fine for inference (no training happens here);
+    # install the CUDA build instead if you want GPU inference (see INSTRUCTION.md).
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    # Only needed to construct the photonic head's beamsplitter-mesh circuit at
+    # model-load time (not used per-inference-call). Do not float merlinquantum's
+    # version — load_model.py's MeshUnitary was written against its 0.4.0 API.
+    "merlinquantum==0.4.0",
+    "perceval-quandela==1.2.3",
+]

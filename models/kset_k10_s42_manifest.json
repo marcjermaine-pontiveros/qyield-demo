@@ -1,0 +1,194 @@
+{
+  "description": "Human-readable manifest for this K-shot support set .npz \u2014 used by load_model.py / infer.py to compute few-shot classification prototypes. Describes WHAT each class is and what the raw pixel values in the images_224 array mean, since raw wafer-map arrays of 0/1/2 are not self-explanatory without WM-811K domain context.",
+  "k_shots_per_class": 10,
+  "build_seed": 42,
+  "total_images": 80,
+  "image_shape": [
+    224,
+    224
+  ],
+  "image_format": "float32 in [0,1], each pixel = (raw die-state value 0/1/2) / 2.0 (see die_state_legend). Resolution 224x224.",
+  "die_state_legend": {
+    "0": "blank \u2014 no die present at this position (outside the wafer's usable area)",
+    "1": "normal die \u2014 good/functional die, no defect",
+    "2": "defective die \u2014 failed/faulty die (the pattern formed by these positions across the wafer is what determines the defect CLASS label above)"
+  },
+  "classes": {
+    "Center": {
+      "description": "Defective (state-2) dies clustered in the wafer's center region.",
+      "group": "base (used in original training)",
+      "n_shots_in_bundle": 10,
+      "image_indices_in_npz": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "die_state_value_counts_example": {
+        "0": 11028,
+        "1": 38306,
+        "2": 842
+      }
+    },
+    "Edge-Ring": {
+      "description": "Defective dies forming a ring near the wafer's outer edge.",
+      "group": "base (used in original training)",
+      "n_shots_in_bundle": 10,
+      "image_indices_in_npz": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "die_state_value_counts_example": {
+        "0": 10820,
+        "1": 35987,
+        "2": 3369
+      }
+    },
+    "Edge-Loc": {
+      "description": "Defective dies localized along one section of the wafer's edge.",
+      "group": "base (used in original training)",
+      "n_shots_in_bundle": 10,
+      "image_indices_in_npz": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "die_state_value_counts_example": {
+        "0": 11088,
+        "1": 35184,
+        "2": 3904
+      }
+    },
+    "Donut": {
+      "description": "Defective dies forming a ring shape offset from both center and edge (donut pattern).",
+      "group": "novel (held out at training time)",
+      "n_shots_in_bundle": 10,
+      "image_indices_in_npz": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "die_state_value_counts_example": {
+        "0": 11168,
+        "1": 19985,
+        "2": 19023
+      }
+    },
+    "Loc": {
+      "description": "Defective dies localized in a small region, not tied to center/edge.",
+      "group": "novel (held out at training time)",
+      "n_shots_in_bundle": 10,
+      "image_indices_in_npz": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "die_state_value_counts_example": {
+        "0": 11447,
+        "1": 35055,
+        "2": 3674
+      }
+    },
+    "Near-full": {
+      "description": "Defective dies covering almost the entire wafer surface.",
+      "group": "novel (held out at training time)",
+      "n_shots_in_bundle": 10,
+      "image_indices_in_npz": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "die_state_value_counts_example": {
+        "0": 10356,
+        "1": 5348,
+        "2": 34472
+      }
+    },
+    "Random": {
+      "description": "Defective dies scattered with no discernible spatial pattern.",
+      "group": "novel (held out at training time)",
+      "n_shots_in_bundle": 10,
+      "image_indices_in_npz": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "die_state_value_counts_example": {
+        "0": 11214,
+        "1": 23256,
+        "2": 15706
+      }
+    },
+    "Scratch": {
+      "description": "Defective dies forming a thin line/scratch-like pattern.",
+      "group": "novel (held out at training time)",
+      "n_shots_in_bundle": 10,
+      "image_indices_in_npz": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "die_state_value_counts_example": {
+        "0": 10824,
+        "1": 36328,
+        "2": 3024
+      }
+    }
+  }
+}

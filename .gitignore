@@ -15,12 +15,8 @@ env/
 .env.*
 .streamlit/secrets.toml
 
-# Model weights and data artifacts (304MB bundle from Tam — see ../.gitignore)
-models/
-*.pt
-*.pth
-*.ckpt
-*.npz
+# The models/ inference bundle IS committed — Streamlit Cloud clones the repo and
+# has no other way to get the checkpoints. ~277MB, three files at 90MB each.
 *.zip
 
 # macOS

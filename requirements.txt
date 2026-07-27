@@ -1,0 +1,15 @@
+# CPU-only torch wheels. Without this index the Linux build pulls the CUDA
+# variant plus ~2GB of nvidia_* packages, which is dead weight for inference.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit==1.60.0
+numpy==2.3.3
+torch==2.13.0
+torchvision==0.28.0
+matplotlib==3.10.8
+pillow==12.0.0
+
+# Builds the photonic head's beamsplitter mesh at model-load time.
+# merlinquantum is pinned: load_model.py's MeshUnitary targets its 0.4.0 API.
+merlinquantum==0.4.0
+perceval-quandela==1.2.3
