@@ -4,8 +4,10 @@
 
 streamlit==1.60.0
 numpy==2.3.3
-torch==2.13.0
-torchvision==0.28.0
+# Ceiling comes from merlinquantum 0.4.0, which declares torch<2.13. The dev machine
+# runs 2.13.0 because it was upgraded in place past that pin; a clean resolve rejects it.
+torch==2.12.1
+torchvision==0.27.1
 matplotlib==3.10.8
 pillow==12.0.0
 
