@@ -15,7 +15,7 @@ from qyield import (CLASS_DESCRIPTIONS, DEFAULT_THRESHOLD, MODELS, NONE_CLASS,
                     NOVEL_CLASSES, NOVELTY_THRESHOLDS, actual_support, get_kset, get_model,
                     sample_episode, wafer_rgb)
 
-st.set_page_config(page_title="QYield — rare-defect triage", page_icon="◎", layout="wide")
+st.set_page_config(page_title="QYield | Rare-defect triage", page_icon="◎", layout="wide")
 
 st.markdown("""
 <link rel="preconnect" href="https://fonts.googleapis.com">
